@@ -90,32 +90,34 @@ function MainApp() {
 
   return (
     <div className="min-h-screen">
-      <nav className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-lg">💧</span>
+      <nav className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-md">
+              <span className="text-base sm:text-lg">💧</span>
             </div>
-            <h1 className="text-xl font-bold text-gray-800">AquaFlow</h1>
-            {profile.role === 'user' && <span className="ml-4 text-sm text-gray-600">Customer Portal</span>}
-            {profile.role === 'supplier' && <span className="ml-4 text-sm text-gray-600">Supplier Portal</span>}
-            {profile.role === 'admin' && <span className="ml-4 text-sm text-gray-600">Admin Portal</span>}
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold text-gray-800">AquaFlow</h1>
+              {profile.role === 'user' && <span className="hidden sm:inline text-xs text-gray-600">Customer Portal</span>}
+              {profile.role === 'supplier' && <span className="hidden sm:inline text-xs text-gray-600">Supplier Portal</span>}
+              {profile.role === 'admin' && <span className="hidden sm:inline text-xs text-gray-600">Admin Portal</span>}
+            </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <div className="text-right">
-              <p className="text-sm text-gray-600">
+              <p className="text-xs text-gray-600 hidden sm:block">
                 {profile.role === 'user' && 'Customer'}
                 {profile.role === 'supplier' && 'Supplier'}
                 {profile.role === 'admin' && 'Admin'}
               </p>
-              <p className="text-sm font-semibold text-gray-800">{profile.full_name}</p>
+              <p className="text-xs sm:text-sm font-semibold text-gray-800 truncate max-w-[120px] sm:max-w-none">{profile.full_name}</p>
             </div>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition"
+              className="flex items-center gap-1 sm:gap-2 text-gray-600 hover:text-gray-800 transition p-2 hover:bg-gray-100 rounded-lg active:scale-95"
               title="Logout"
             >
-              <LogOut size={20} />
+              <LogOut size={18} />
             </button>
           </div>
         </div>

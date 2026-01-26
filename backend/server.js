@@ -180,11 +180,25 @@ app.put('/api/users/:id/suspend', auth, async (req, res) => {
 app.get('/api/delivery-logs', auth, async (req, res) => {
   try {
     const result = await pool.query(`
-      SELECT dl.*, wr.user_id, u.full_name as supplier_name
+      SELECT 
+        dl.id,
+        dl.request_id,
+        dl.supplier_id,
+        dl.delivered_quantity_liters,
+        dl.delivery_date,
+        dl.created_at,
+        wr.user_id,
+        wr.quantity_liters as ordered_quantity,
+        wr.requested_date,
+        wr.created_at as order_time,
+        supplier.full_name as supplier_name,
+        customer.full_name as customer_name,
+        customer.address as customer_address
       FROM delivery_logs dl
       JOIN water_requests wr ON dl.request_id = wr.id
-      JOIN users u ON dl.supplier_id = u.id
-      ORDER BY dl.delivery_date DESC
+      JOIN users supplier ON dl.supplier_id = supplier.id
+      JOIN users customer ON wr.user_id = customer.id
+      ORDER BY dl.delivery_date DESC, dl.created_at DESC
     `);
     res.json(result.rows);
   } catch (error) {
@@ -324,10 +338,19 @@ app.put('/api/water-requests/:id/status', auth, async (req, res) => {
     if (status === 'delivered') {
       const request = await pool.query('SELECT * FROM water_requests WHERE id = $1', [req.params.id]);
       if (request.rows[0]) {
+        // Get current date in Myanmar timezone (UTC+6:30)
+        const now = new Date();
+        const myanmarTime = new Date(now.getTime() + (6.5 * 60 * 60 * 1000));
+        const deliveryDate = myanmarTime.toISOString().split('T')[0];
+        
+        console.log('UTC time:', now.toISOString());
+        console.log('Myanmar time:', myanmarTime.toISOString());
+        console.log('Delivery date:', deliveryDate);
+        
         await pool.query(`
           INSERT INTO delivery_logs (request_id, supplier_id, delivered_quantity_liters, delivery_date)
           VALUES ($1, $2, $3, $4)
-        `, [req.params.id, req.user.id, request.rows[0].quantity_liters, new Date().toISOString().split('T')[0]]);
+        `, [req.params.id, req.user.id, request.rows[0].quantity_liters, deliveryDate]);
       }
     }
     

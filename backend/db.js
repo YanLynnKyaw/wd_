@@ -13,4 +13,9 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
 });
 
+// Set timezone to Asia/Yangon for all queries
+pool.on('connect', (client) => {
+  client.query("SET timezone = 'Asia/Yangon'");
+});
+
 export default pool;

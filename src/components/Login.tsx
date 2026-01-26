@@ -36,45 +36,51 @@ export function Login({ onSwitch, onLoginSuccess, isAdmin = false }: LoginProps)
 
   return (
     <div className={`min-h-screen bg-gradient-to-br ${bgColor} flex items-center justify-center p-4`}>
-      <div className="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+      <div className="bg-white rounded-xl shadow-xl p-6 sm:p-8 w-full max-w-md">
         <button
           onClick={onSwitch}
-          className="mb-4 p-2 hover:bg-gray-100 rounded-lg transition"
+          className="mb-4 p-2 hover:bg-gray-100 rounded-lg transition-colors active:scale-95"
+          aria-label="Go back"
         >
-          <ArrowLeft size={24} />
+          <ArrowLeft size={20} />
         </button>
 
-        <h1 className="text-3xl font-bold text-center mb-2 text-gray-800">AquaFlow</h1>
-        <p className="text-center text-gray-600 mb-8">
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-md">
+            <span className="text-lg">💧</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">AquaFlow</h1>
+        </div>
+        <p className="text-center text-gray-600 text-sm sm:text-base mb-6 sm:mb-8">
           {isAdmin ? 'Admin Login' : 'Customer Login'}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 ${ringColor} focus:border-transparent`}
+              className={`w-full px-3 sm:px-4 py-2.5 text-base border border-gray-300 rounded-lg focus:ring-2 ${ringColor} focus:border-transparent transition-shadow`}
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 ${ringColor} focus:border-transparent`}
+              className={`w-full px-3 sm:px-4 py-2.5 text-base border border-gray-300 rounded-lg focus:ring-2 ${ringColor} focus:border-transparent transition-shadow`}
               required
             />
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
-              <AlertCircle size={18} />
+            <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
+              <AlertCircle size={18} className="flex-shrink-0 mt-0.5" />
               <span className="text-sm">{error}</span>
             </div>
           )}
@@ -82,7 +88,7 @@ export function Login({ onSwitch, onLoginSuccess, isAdmin = false }: LoginProps)
           <button
             type="submit"
             disabled={loading}
-            className={`w-full ${buttonColor} text-white font-medium py-2 rounded-lg transition disabled:opacity-50`}
+            className={`w-full ${buttonColor} text-white font-medium py-2.5 sm:py-3 rounded-lg transition-all disabled:opacity-50 active:scale-95 text-base`}
           >
             {loading ? 'Signing In...' : 'Sign In'}
           </button>
